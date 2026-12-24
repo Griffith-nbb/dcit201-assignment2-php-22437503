@@ -81,3 +81,25 @@ This happens because getSku() is declared final in Product, so no subclass can o
 
 
 
+## Question 3: Polymorphism
+
+### How to run
+```
+cd q3-polymorphism
+php index.php
+```
+
+### Output
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Phone number must be 10 digits starting with 0
+```
+
+### In your README
+checkout() accepts any object that implements PaymentMethod. It calls getName() and getFee(), and PHP runs the version belonging to that object's class, so the result changes although checkout() does not.
+
+To support a gift voucher, I would add a GiftVoucher class that implements PaymentMethod, with its own getName() and getFee(). I would then create a GiftVoucher object where it is needed. checkout(), the interface and the other payment classes would not change.
